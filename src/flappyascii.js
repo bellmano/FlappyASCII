@@ -58,12 +58,13 @@ const frameDelay = 100; // milliseconds between frames (similar to Python's time
 let gameScreen;
 
 class Bird {
+  velocity = 0;
+  animationOffset = 0;
+  animationDirection = 0.1;
+
   constructor(y) {
     this.x = BIRD_X;
     this.y = y;
-    this.velocity = 0;
-    this.animationOffset = 0;
-    this.animationDirection = 0.1;
 
     // Ensure the bird is within bounds
     if (this.y < 1) this.y = 1;
@@ -101,6 +102,8 @@ class Bird {
 }
 
 class Pipe {
+  passed = false;
+
   constructor(x) {
     // Use crypto.getRandomValues for secure random number generation
     const min = 8;
@@ -111,7 +114,6 @@ class Pipe {
     const randomValue = randomBuffer[0] / (0xffffffff + 1); // Normalize to [0,1)
     this.x = x;
     this.gap_y = Math.floor(randomValue * range) + min; // Random position between 8 and SCREEN_HEIGHT-8
-    this.passed = false;
   }
 
   update() {
